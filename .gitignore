@@ -1,0 +1,11 @@
+# Local runtime SQLite database (auto-generated from database/schema_sqlite.sql)
+database/ums.db
+
+# Uploaded department group photos from local PC
+assets/uploads/departments/*
+!assets/uploads/departments/.gitkeep
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
