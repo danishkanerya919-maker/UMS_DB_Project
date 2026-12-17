@@ -4,11 +4,7 @@ Centralized 17-table University Management System built with **HTML, CSS, JavaSc
 
 ## Run Immediately on Localhost (`cmd`)
 
-Open **Command Prompt (`cmd`)** and run:
-
-```bat
-cd /d "C:\Users\Dell 5280\.gemini\antigravity\scratch\university-management-system" && node server.js
-```
+1) Install Live Host Extension in VS Code
 
 Then open **Google Chrome** and visit:
 
