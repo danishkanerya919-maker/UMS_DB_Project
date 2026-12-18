@@ -1,13 +1,16 @@
 -- ============================================================================
 -- University Management System (UMS) - MySQL Database Schema & Seed Data
 -- Compatible with MySQL 8.0 / MariaDB (XAMPP) & MySQL Workbench
--- Total Tables: 17
+-- Total Tables: 20
 -- ============================================================================
 
 CREATE DATABASE IF NOT EXISTS ums_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ums_db;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS announcements;
+DROP TABLE IF EXISTS user_sessions;
+DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS fee_payments;
 DROP TABLE IF EXISTS fee_vouchers;
 DROP TABLE IF EXISTS fee_structures;
@@ -126,6 +129,8 @@ CREATE TABLE students (
     cgpa DECIMAL(3, 2) NOT NULL DEFAULT 0.00,
     address VARCHAR(200),
     status ENUM('Active', 'Graduated', 'Suspended', 'On Leave') NOT NULL DEFAULT 'Active',
+    admission_category ENUM('Merit', 'Self-Supporting', 'Foreign Quota', 'Scholarship', 'Reserved Quota') NOT NULL DEFAULT 'Merit',
+    scholarship_pct INT NOT NULL DEFAULT 0,
     CONSTRAINT fk_student_dept FOREIGN KEY (department_id) REFERENCES departments(department_id) ON DELETE RESTRICT,
     CONSTRAINT fk_student_prog FOREIGN KEY (program_id) REFERENCES programs(program_id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
@@ -249,4 +254,48 @@ CREATE TABLE fee_payments (
     reference_no VARCHAR(50) NOT NULL UNIQUE,
     received_by VARCHAR(80) NOT NULL DEFAULT 'Accounts Office',
     CONSTRAINT fk_fp_voucher FOREIGN KEY (voucher_id) REFERENCES fee_vouchers(voucher_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 18. Users (Portal Authentication & Authority)
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(40) NOT NULL UNIQUE,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(128) NOT NULL,
+    role ENUM('Admin', 'Faculty', 'Student') NOT NULL,
+    authority_level ENUM('SuperAdmin', 'Registrar', 'Controller', 'Accounts', 'Faculty', 'Student') NOT NULL,
+    full_name VARCHAR(120) NOT NULL,
+    designation_label VARCHAR(100),
+    student_id INT NULL UNIQUE,
+    teacher_id INT NULL UNIQUE,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    last_login DATETIME NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_user_student FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE,
+    CONSTRAINT fk_user_teacher FOREIGN KEY (teacher_id) REFERENCES teachers(teacher_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 19. User Sessions
+CREATE TABLE user_sessions (
+    session_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    token VARCHAR(96) NOT NULL UNIQUE,
+    expires_at DATETIME NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_sess_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 20. Announcements (Campus & Department Circulars)
+CREATE TABLE announcements (
+    announcement_id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(180) NOT NULL,
+    body TEXT NOT NULL,
+    category ENUM('Academic', 'Examination', 'Fee & Accounts', 'General', 'Urgent') NOT NULL DEFAULT 'Academic',
+    target_role ENUM('All', 'Student', 'Faculty', 'Admin') NOT NULL DEFAULT 'All',
+    department_id INT NULL,
+    posted_by_user_id INT NULL,
+    is_pinned TINYINT(1) NOT NULL DEFAULT 0,
+    published_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_ann_dept FOREIGN KEY (department_id) REFERENCES departments(department_id) ON DELETE SET NULL,
+    CONSTRAINT fk_ann_user FOREIGN KEY (posted_by_user_id) REFERENCES users(user_id) ON DELETE SET NULL
 ) ENGINE=InnoDB;

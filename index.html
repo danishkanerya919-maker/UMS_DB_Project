@@ -3,63 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PUCIT — University Management System</title>
+  <title>PUCIT CMS — University Management System</title>
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <!-- ====================================================================== -->
+  <!-- University Portal Login Gate (PUCIT / AIOU CMS Style)                  -->
+  <!-- ====================================================================== -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-layout">
+      <div class="auth-showcase">
+        <div class="auth-showcase-top">
+          <img class="auth-crest" src="assets/img/pucit-logo.png" alt="PUCIT Crest" />
+          <div>
+            <div class="auth-uni-eyebrow">University of the Punjab &middot; Campus Management System</div>
+            <h1 class="auth-uni-title">PUCIT Digital UMS Portal</h1>
+          </div>
+        </div>
+
+        <p class="auth-lead">
+          Centralized academic, examination, attendance, and finance portal inspired by modern university CMS platforms (PUCIT, AIOU AAGHI, and Campus Solutions) — powered by a live 20-table relational database.
+        </p>
+
+        <div class="auth-session-pill">
+          <span class="pulse-dot"></span> Active Academic Session: <strong>Fall 2026 (FA26)</strong>
+        </div>
+
+        <div class="auth-feature-grid">
+          <div class="auth-feature-card">
+            <strong>Student Self-Service</strong>
+            <span>Own Roll No login, weekly timetable, course registration, 75% attendance tracker, transcript &amp; 3-copy bank challan.</span>
+          </div>
+          <div class="auth-feature-card">
+            <strong>Faculty &amp; Instructor</strong>
+            <span>View only assigned sections, live class rosters, one-click bulk attendance register &amp; auto-GPA gradebook.</span>
+          </div>
+          <div class="auth-feature-card">
+            <strong>Controller &amp; Accounts</strong>
+            <span>Role-separated examination publishing, transcripts, fee challan issuance &amp; payment reconciliation.</span>
+          </div>
+          <div class="auth-feature-card">
+            <strong>Registrar &amp; DB Studio</strong>
+            <span>Campus-wide administration, user authority controls, 20-table ER map &amp; live SQL query console.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <h2>Sign In to Portal</h2>
+          <p>Select your portal role and enter your University ID or Email</p>
+        </div>
+
+        <div class="role-tabs" id="loginRoleTabs">
+          <button type="button" class="role-tab active" data-login-role="Student">Student</button>
+          <button type="button" class="role-tab" data-login-role="Faculty">Faculty</button>
+          <button type="button" class="role-tab" data-login-role="Admin">Administration</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            <span id="loginIdLabel">Student Roll No or PUCIT Email</span>
+            <input type="text" id="loginIdentifier" class="input" placeholder="e.g. BCSF24M001 or zeeshan.tariq@pucit.edu.pk" required autocomplete="username" />
+          </label>
+
+          <label>
+            <span>Password</span>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" class="input" placeholder="Enter portal password" required autocomplete="current-password" />
+              <button type="button" class="pw-toggle" id="btnTogglePw" title="Show/Hide Password">Show</button>
+            </div>
+          </label>
+
+          <div id="loginError" class="sql-alert error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-block auth-submit" id="btnLoginSubmit">
+            Sign In to Student Portal
+          </button>
+        </form>
+
+        <div class="demo-creds">
+          <div class="demo-creds-head">
+            <span>Quick Demo Accounts (1-Click Login)</span>
+            <span class="badge badge-teal">Live DB Auth</span>
+          </div>
+          <div class="demo-grid" id="demoQuickGrid">
+            <button type="button" class="demo-pill" data-demo-role="Student" data-demo-id="BCSF24M001" data-demo-pw="pucit123">
+              <strong>Student &middot; BCSF24M001</strong>
+              <span>Zeeshan Tariq (BSCS Sem 5)</span>
+            </button>
+            <button type="button" class="demo-pill" data-demo-role="Student" data-demo-id="BCSF24M002" data-demo-pw="pucit123">
+              <strong>Student &middot; BCSF24M002</strong>
+              <span>Danish Mehmood (BSCS Sem 5)</span>
+            </button>
+            <button type="button" class="demo-pill" data-demo-role="Faculty" data-demo-id="PUCIT-101" data-demo-pw="pucit123">
+              <strong>Faculty &middot; PUCIT-101</strong>
+              <span>Prof. Abdul Mateen (CS)</span>
+            </button>
+            <button type="button" class="demo-pill" data-demo-role="Faculty" data-demo-id="PUCIT-102" data-demo-pw="pucit123">
+              <strong>Faculty &middot; PUCIT-102</strong>
+              <span>Asim Rasul (SE)</span>
+            </button>
+            <button type="button" class="demo-pill" data-demo-role="Admin" data-demo-id="ADMIN-001" data-demo-pw="admin123">
+              <strong>Registrar &middot; ADMIN-001</strong>
+              <span>SuperAdmin (Full Control)</span>
+            </button>
+            <button type="button" class="demo-pill" data-demo-role="Admin" data-demo-id="EXAM-001" data-demo-pw="admin123">
+              <strong>Controller &middot; EXAM-001</strong>
+              <span>Exams &amp; Transcripts</span>
+            </button>
+            <button type="button" class="demo-pill" data-demo-role="Admin" data-demo-id="FIN-001" data-demo-pw="admin123">
+              <strong>Treasurer &middot; FIN-001</strong>
+              <span>Accounts &amp; Fee Challans</span>
+            </button>
+          </div>
+          <p class="demo-note">Default password for all 100 students &amp; 12 faculty is <code>pucit123</code>; Admin accounts use <code>admin123</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- Authenticated Campus Portal Shell                                      -->
+  <!-- ====================================================================== -->
+  <div class="app-shell hidden" id="appShell">
     <!-- Sidebar Navigation -->
     <aside class="sidebar">
       <div class="brand">
         <img class="brand-logo" src="assets/img/pucit-logo.png" alt="PUCIT Logo" />
         <div>
-          <div class="brand-title">PUCIT Portal</div>
-          <div class="brand-sub">University Management System</div>
+          <div class="brand-title">PUCIT CMS</div>
+          <div class="brand-sub" id="sidebarRoleLabel">Campus Portal</div>
         </div>
       </div>
 
-      <nav class="nav-list" id="navList">
-        <div class="nav-group-label">Campus &amp; Academics</div>
-        <button class="nav-item active" data-view="dashboard">
-          <span class="nav-icon">&#9635;</span> Overview
-        </button>
-        <button class="nav-item" data-view="students">
-          <span class="nav-icon">&#127891;</span> Students <span class="nav-pill" id="navStudentCount">100</span>
-        </button>
-        <button class="nav-item" data-view="teachers">
-          <span class="nav-icon">&#128100;</span> Faculty
-        </button>
-        <button class="nav-item" data-view="departments">
-          <span class="nav-icon">&#127970;</span> Departments
-        </button>
-        <button class="nav-item" data-view="courses">
-          <span class="nav-icon">&#128218;</span> Courses &amp; Classes
-        </button>
-        <button class="nav-item" data-view="attendance">
-          <span class="nav-icon">&#9745;</span> Attendance
-        </button>
-        <button class="nav-item" data-view="exams">
-          <span class="nav-icon">&#128221;</span> Exams &amp; Results
-        </button>
-        <button class="nav-item" data-view="fees">
-          <span class="nav-icon">&#128179;</span> Fees &amp; Challans
-        </button>
+      <div class="sidebar-user-card" id="sidebarUserCard">
+        <div class="avatar-circle" id="sidebarAvatar">?</div>
+        <div class="sidebar-user-meta">
+          <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+          <div class="sidebar-user-id" id="sidebarUserId">—</div>
+        </div>
+        <span class="badge badge-teal" id="sidebarAuthBadge">—</span>
+      </div>
 
-        <div class="nav-group-label">SQL &amp; Database Studio</div>
-        <button class="nav-item nav-highlight" data-view="sql">
-          <span class="nav-icon">&#9002;</span> SQL Query Console
-        </button>
-        <button class="nav-item" data-view="schema">
-          <span class="nav-icon">&#128451;</span> 17-Table Schema &amp; ER
-        </button>
-      </nav>
+      <nav class="nav-list" id="navList"></nav>
 
       <div class="sidebar-footer">
-        <a class="btn btn-soft-primary btn-block" href="database/schema_mysql.sql" download="pucit_ums_mysql_full.sql">
+        <a class="btn btn-soft-primary btn-block admin-only-el" id="btnDownloadFullSql" href="database/schema_mysql.sql" download="pucit_ums_mysql_full.sql">
           &#11015; Download MySQL (.sql)
         </a>
         <div class="engine-pill" id="engineBadge">Connecting...</div>
-        <div class="stack-note">PUCIT &middot; HTML &middot; CSS &middot; JS &middot; PHP &middot; MySQL</div>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="btnLogout">Sign Out</button>
       </div>
     </aside>
 
@@ -68,109 +162,45 @@
       <header class="topbar">
         <div>
           <h1 class="page-title" id="pageTitle">Campus Overview</h1>
-          <p class="page-subtitle" id="pageSubtitle">Punjab University College of Information Technology — Centralized 17-Table System</p>
+          <p class="page-subtitle" id="pageSubtitle">Punjab University College of Information Technology</p>
         </div>
         <div class="topbar-actions">
-          <a class="btn btn-outline" href="database/pucit_ums_structure_only_mysql.sql" download="pucit_ums_tables_structure.sql" title="Download empty 17-table CREATE TABLE structure for MySQL Workbench">
-            &#128190; MySQL Structure Only
-          </a>
-          <button class="btn btn-outline" id="btnOpenSqlQuick">SQL Console (20 Queries)</button>
-          <button class="btn btn-primary" id="btnRefreshAll">Refresh</button>
+          <span class="session-chip">Fall 2026</span>
+          <button class="btn btn-outline btn-sm" id="btnOpenProfileQuick">My Profile &amp; Security</button>
+          <button class="btn btn-outline btn-sm admin-only-el" id="btnOpenSqlQuick">SQL Console</button>
+          <button class="btn btn-primary btn-sm" id="btnRefreshAll">Refresh</button>
         </div>
       </header>
 
       <main class="content" id="mainContent">
-        <!-- View 1: Dashboard -->
+        <!-- View 1: Role-Adaptive Dashboard -->
         <section class="view active" id="view-dashboard">
-          <div class="welcome-banner">
-            <div class="welcome-brand">
-              <img class="welcome-logo" src="assets/img/pucit-logo.png" alt="PUCIT Crest" />
-              <div>
-                <div class="welcome-eyebrow">Punjab University College of Information Technology (PUCIT)</div>
-                <h2 class="welcome-heading">Academic &amp; Administrative Control Center</h2>
-                <p class="welcome-copy">
-                  Manage 100+ PUCIT student records, faculty schedules, attendance registers, examinations, fee vouchers, and live SQL queries from one unified workspace.
-                </p>
-              </div>
-            </div>
-            <div class="welcome-actions">
-              <button class="btn btn-primary" onclick="document.querySelector('[data-view=sql]').click()">Launch SQL Console</button>
-              <a class="btn btn-outline" href="database/schema_mysql.sql" download="pucit_ums_mysql_full.sql">Download Full MySQL .sql</a>
-            </div>
-          </div>
-
-          <div class="kpi-grid" id="kpiGrid"></div>
-
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header">
-                <h2>PUCIT Departments Overview</h2>
-                <span class="badge badge-teal">Live Aggregates</span>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Code</th>
-                      <th>Department</th>
-                      <th>Students</th>
-                      <th>Faculty</th>
-                      <th>Courses</th>
-                    </tr>
-                  </thead>
-                  <tbody id="dashDeptBody"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <h2>Campus Fee &amp; Attendance Pulse</h2>
-                <span class="badge badge-green">Fall 2026</span>
-              </div>
-              <div class="health-grid" id="dashHealth"></div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2>Recent Course Registrations</h2>
-              <span class="badge badge-slate">Latest Enrollments</span>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Roll No</th>
-                    <th>Student</th>
-                    <th>Course</th>
-                    <th>Section</th>
-                    <th>Enrolled Date</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="dashEnrollBody"></tbody>
-              </table>
-            </div>
-          </div>
+          <div id="dashboardContent"></div>
         </section>
 
         <!-- View 2: Students -->
         <section class="view" id="view-students">
           <div class="toolbar">
             <div class="toolbar-left">
-              <input type="search" id="studentSearch" class="input search-input" placeholder="Search 100 PUCIT students by name, roll no, email, or program..." />
+              <input type="search" id="studentSearch" class="input search-input" placeholder="Search students by name, roll no, email, or program..." />
               <select id="studentDeptFilter" class="input filter-select">
                 <option value="">All Departments</option>
               </select>
+              <select id="studentQuotaFilter" class="input filter-select">
+                <option value="">All Admission Quotas</option>
+                <option value="Merit">Merit</option>
+                <option value="Self-Supporting">Self-Supporting</option>
+                <option value="Foreign Quota">Foreign Quota</option>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Reserved Quota">Reserved Quota</option>
+              </select>
             </div>
-            <button class="btn btn-primary" id="btnShowStudentForm">+ Enroll New Student</button>
+            <button class="btn btn-primary hidden" id="btnShowStudentForm">+ Enroll New Student</button>
           </div>
 
           <div class="card form-card hidden" id="studentFormCard">
             <div class="card-header">
-              <h2>Register New PUCIT Student</h2>
+              <h2>Register New PUCIT Student (Auto-Creates Portal Login)</h2>
               <button class="btn btn-ghost" data-close="studentFormCard">Close</button>
             </div>
             <form id="studentForm" class="form-grid">
@@ -189,18 +219,29 @@
               </label>
               <label>Semester <input class="input" type="number" name="current_semester" value="1" min="1" max="10" /></label>
               <label>CGPA <input class="input" type="number" step="0.01" min="0" max="4" name="cgpa" value="3.40" /></label>
+              <label>Admission Quota
+                <select class="input" name="admission_category">
+                  <option value="Merit">Merit</option>
+                  <option value="Self-Supporting">Self-Supporting</option>
+                  <option value="Foreign Quota">Foreign Quota</option>
+                  <option value="Scholarship">Scholarship</option>
+                  <option value="Reserved Quota">Reserved Quota</option>
+                </select>
+              </label>
+              <label>Scholarship % <input class="input" type="number" name="scholarship_pct" value="0" min="0" max="100" step="25" /></label>
               <label>Phone <input class="input" name="phone" placeholder="0300-0000000" /></label>
               <label>Admission Date <input class="input" type="date" name="admission_date" /></label>
+              <label>Initial Portal Password <input class="input" name="initial_password" value="pucit123" /></label>
               <label>Address <input class="input" name="address" placeholder="Lahore" /></label>
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Save Student</button>
+                <button type="submit" class="btn btn-primary">Save Student &amp; Create Login</button>
               </div>
             </form>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <h2>PUCIT Student Directory</h2>
+              <h2 id="studentsCardTitle">PUCIT Student Directory</h2>
               <span class="badge badge-teal" id="studentsCountBadge">0 students</span>
             </div>
             <div class="table-wrap">
@@ -211,10 +252,11 @@
                     <th>Roll No</th>
                     <th>Program &amp; Dept</th>
                     <th>Semester</th>
+                    <th id="stuColQuotaOrCourse">Quota / Scholarship</th>
                     <th>CGPA</th>
                     <th>PUCIT Email</th>
                     <th>Status</th>
-                    <th>Action</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="studentsBody"></tbody>
@@ -227,12 +269,12 @@
         <section class="view" id="view-teachers">
           <div class="toolbar">
             <input type="search" id="teacherSearch" class="input search-input" placeholder="Search faculty by name, PUCIT ID, or specialization..." />
-            <button class="btn btn-primary" id="btnShowTeacherForm">+ Add Faculty Member</button>
+            <button class="btn btn-primary hidden" id="btnShowTeacherForm">+ Add Faculty Member</button>
           </div>
 
           <div class="card form-card hidden" id="teacherFormCard">
             <div class="card-header">
-              <h2>Add PUCIT Faculty Member</h2>
+              <h2>Add PUCIT Faculty Member (Auto-Creates Portal Login)</h2>
               <button class="btn btn-ghost" data-close="teacherFormCard">Close</button>
             </div>
             <form id="teacherForm" class="form-grid">
@@ -253,6 +295,7 @@
               <label>Phone <input class="input" name="phone" placeholder="0300-1234567" /></label>
               <label>Hire Date <input class="input" type="date" name="hire_date" /></label>
               <label>Salary (PKR) <input class="input" type="number" name="salary" value="130000" /></label>
+              <label>Initial Portal Password <input class="input" name="initial_password" value="pucit123" /></label>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Save Faculty Member</button>
               </div>
@@ -274,8 +317,9 @@
                     <th>Designation</th>
                     <th>Specialization</th>
                     <th>Email</th>
+                    <th id="thTeacherSalary">Salary</th>
                     <th>Status</th>
-                    <th>Action</th>
+                    <th id="thTeacherAction">Action</th>
                   </tr>
                 </thead>
                 <tbody id="teachersBody"></tbody>
@@ -288,7 +332,7 @@
         <section class="view" id="view-departments">
           <div class="toolbar">
             <div></div>
-            <button class="btn btn-primary" id="btnShowDeptForm">+ Add Department</button>
+            <button class="btn btn-primary hidden" id="btnShowDeptForm">+ Add Department</button>
           </div>
 
           <div class="card form-card hidden" id="deptFormCard">
@@ -312,9 +356,9 @@
           <div class="card">
             <div class="card-header">
               <h2>Department Group Photos</h2>
-              <span class="badge badge-teal">Upload from PC</span>
+              <span class="badge badge-teal">Campus Gallery</span>
             </div>
-            <p class="muted-text">Upload a group photo from your computer for each PUCIT department. Click any uploaded photo to view it full-size.</p>
+            <p class="muted-text">Click any uploaded department photo to view it full-size.</p>
             <div class="dept-photo-grid" id="deptPhotoGrid"></div>
           </div>
 
@@ -358,11 +402,15 @@
           </div>
         </section>
 
-        <!-- View 5: Courses & Offerings -->
+        <!-- View 5: Courses, Offerings & Timetable -->
         <section class="view" id="view-courses">
-          <div class="toolbar">
+          <div class="toolbar hidden" id="coursesAdminToolbar">
             <div></div>
-            <button class="btn btn-primary" id="btnShowCourseForm">+ Add Course</button>
+            <div class="left-btns">
+              <button class="btn btn-outline" id="btnShowEnrollForm">+ Enroll Student</button>
+              <button class="btn btn-outline" id="btnShowOfferingForm">+ Schedule Class Section</button>
+              <button class="btn btn-primary" id="btnShowCourseForm">+ Add Course</button>
+            </div>
           </div>
 
           <div class="card form-card hidden" id="courseFormCard">
@@ -390,8 +438,74 @@
             </form>
           </div>
 
+          <div class="card form-card hidden" id="offeringFormCard">
+            <div class="card-header">
+              <h2>Schedule New Class Section (Course Offering)</h2>
+              <button class="btn btn-ghost" data-close="offeringFormCard">Close</button>
+            </div>
+            <form id="offeringForm" class="form-grid">
+              <label>Course * <select class="input" name="course_id" id="offCourseSelect" required></select></label>
+              <label>Semester * <select class="input" name="semester_id" id="offSemesterSelect" required></select></label>
+              <label>Instructor * <select class="input" name="teacher_id" id="offTeacherSelect" required></select></label>
+              <label>Classroom * <select class="input" name="classroom_id" id="offRoomSelect" required></select></label>
+              <label>Section * <input class="input" name="section" value="A" maxlength="5" required /></label>
+              <label>Schedule Slot * <input class="input" name="schedule_slot" placeholder="Mon/Wed 10:00-11:30" required /></label>
+              <label>Max Capacity <input class="input" type="number" name="max_capacity" value="50" min="5" max="200" /></label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Publish Class Offering</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card form-card hidden" id="adminEnrollFormCard">
+            <div class="card-header">
+              <h2>Enroll Student in Class Section</h2>
+              <button class="btn btn-ghost" data-close="adminEnrollFormCard">Close</button>
+            </div>
+            <form id="adminEnrollForm" class="form-grid">
+              <label>Student * <select class="input" name="student_id" id="enrStudentSelect" required></select></label>
+              <label>Class Offering * <select class="input" name="offering_id" id="enrOfferingSelect" required></select></label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Confirm Enrollment</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Student Timetable Card (shown for Student role) -->
+          <div class="card hidden" id="studentTimetableCard">
+            <div class="card-header">
+              <h2>My Weekly Class Timetable (Fall 2026)</h2>
+              <span class="badge badge-green" id="studentEnrolledBadge">0 Courses</span>
+            </div>
+            <div class="timetable-grid" id="studentTimetableGrid"></div>
+          </div>
+
           <div class="card">
-            <div class="card-header"><h2>Course Catalog</h2></div>
+            <div class="card-header">
+              <h2 id="offeringsCardTitle">Current Semester Class Offerings</h2>
+              <span class="badge badge-teal">Fall 2026 Registration</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Semester</th>
+                    <th>Sec</th>
+                    <th>Instructor</th>
+                    <th>Room</th>
+                    <th>Schedule</th>
+                    <th>Seats</th>
+                    <th id="thOfferingAction">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="offeringsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2>University Course Catalog</h2></div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -408,32 +522,61 @@
               </table>
             </div>
           </div>
-
-          <div class="card">
-            <div class="card-header"><h2>Current Semester Class Offerings</h2></div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Course</th>
-                    <th>Semester</th>
-                    <th>Section</th>
-                    <th>Instructor</th>
-                    <th>Room</th>
-                    <th>Schedule</th>
-                    <th>Enrolled / Cap</th>
-                  </tr>
-                </thead>
-                <tbody id="offeringsBody"></tbody>
-              </table>
-            </div>
-          </div>
         </section>
 
         <!-- View 6: Attendance -->
         <section class="view" id="view-attendance">
-          <div class="card">
-            <div class="card-header"><h2>Mark Student Attendance</h2></div>
+          <!-- Student Subject-wise Attendance Eligibility -->
+          <div class="card hidden" id="studentAttendanceSummaryCard">
+            <div class="card-header">
+              <h2>Course-Wise Attendance &amp; HEC 75% Exam Eligibility</h2>
+              <span class="badge badge-teal">Min 75% Required</span>
+            </div>
+            <div class="att-summary-grid" id="studentAttendanceSummaryGrid"></div>
+          </div>
+
+          <!-- Faculty / Admin Bulk Attendance Register -->
+          <div class="card hidden" id="bulkAttendanceCard">
+            <div class="card-header">
+              <h2>Bulk Class Attendance Register</h2>
+              <span class="badge badge-teal">Section Roll Call</span>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px;">
+              <label>Select Class Section *
+                <select class="input" id="bulkAttOfferingSelect"></select>
+              </label>
+              <label>Lecture / Lab Date *
+                <input class="input" type="date" id="bulkAttDateInput" />
+              </label>
+              <div style="display:flex; align-items:flex-end; gap:8px;">
+                <button type="button" class="btn btn-outline" id="btnLoadBulkRoster">Load Class Students</button>
+                <button type="button" class="btn btn-soft-primary hidden" id="btnMarkAllPresent">Mark All Present</button>
+              </div>
+            </div>
+            <div id="bulkRosterWrap" class="hidden">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Roll No</th>
+                      <th>Student Name</th>
+                      <th>Program</th>
+                      <th>Status</th>
+                      <th>Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bulkRosterBody"></tbody>
+                </table>
+              </div>
+              <div class="form-actions" style="margin-top:12px;">
+                <button type="button" class="btn btn-primary" id="btnSaveBulkAttendance">Save Class Attendance</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single Attendance Form (Faculty / Admin) -->
+          <div class="card hidden" id="singleAttendanceCard">
+            <div class="card-header"><h2>Quick Single Attendance Entry</h2></div>
             <form id="attendanceForm" class="form-grid">
               <label>Student Enrollment * <select class="input" name="enrollment_id" id="attEnrollmentSelect" required></select></label>
               <label>Class Date * <input class="input" type="date" name="class_date" id="attDateInput" required /></label>
@@ -453,7 +596,10 @@
           </div>
 
           <div class="card">
-            <div class="card-header"><h2>Attendance Register</h2></div>
+            <div class="card-header">
+              <h2 id="attendanceRegisterTitle">Attendance Register</h2>
+              <span class="badge badge-slate" id="attendanceCountBadge">0 records</span>
+            </div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -473,9 +619,9 @@
           </div>
         </section>
 
-        <!-- View 7: Exams & Results -->
+        <!-- View 7: Exams, Results & Official Transcript -->
         <section class="view" id="view-exams">
-          <div class="grid-2">
+          <div class="grid-2 hidden" id="examsManageGrid">
             <div class="card">
               <div class="card-header"><h2>Schedule Examination</h2></div>
               <form id="examForm" class="form-grid compact">
@@ -500,7 +646,7 @@
             </div>
 
             <div class="card">
-              <div class="card-header"><h2>Enter Student Marks</h2></div>
+              <div class="card-header"><h2>Enter / Update Student Marks</h2></div>
               <form id="resultForm" class="form-grid compact">
                 <label>Examination * <select class="input" name="exam_id" id="resExamSelect" required></select></label>
                 <label>Student * <select class="input" name="student_id" id="resStudentSelect" required></select></label>
@@ -511,6 +657,18 @@
                 </div>
               </form>
             </div>
+          </div>
+
+          <!-- Official Transcript Viewer (Student & Admin/Controller) -->
+          <div class="card hidden" id="transcriptCard">
+            <div class="card-header">
+              <h2>Official Academic Transcript / Grade Report</h2>
+              <div class="left-btns">
+                <select class="input filter-select hidden" id="transcriptStudentSelect"></select>
+                <button type="button" class="btn btn-outline btn-sm" id="btnPrintTranscript">&#128424; Print Transcript</button>
+              </div>
+            </div>
+            <div id="transcriptContent"></div>
           </div>
 
           <div class="card">
@@ -526,7 +684,7 @@
                     <th>Date</th>
                     <th>Total Marks</th>
                     <th>Weightage</th>
-                    <th>Graded</th>
+                    <th>Graded / Instructor</th>
                   </tr>
                 </thead>
                 <tbody id="examsBody"></tbody>
@@ -555,32 +713,50 @@
           </div>
         </section>
 
-        <!-- View 8: Fees & Vouchers -->
+        <!-- View 8: Fees & Bank Challans -->
         <section class="view" id="view-fees">
-          <div class="card">
-            <div class="card-header"><h2>Record Fee Payment</h2></div>
-            <form id="paymentForm" class="form-grid">
-              <label>Fee Voucher * <select class="input" name="voucher_id" id="payVoucherSelect" required></select></label>
-              <label>Amount Paid (PKR) * <input class="input" type="number" step="0.01" name="amount_paid" placeholder="50000" required /></label>
-              <label>Payment Date * <input class="input" type="date" name="payment_date" id="payDateInput" required /></label>
-              <label>Method
-                <select class="input" name="payment_method">
-                  <option>Bank Challan</option>
-                  <option>Online Transfer</option>
-                  <option>Card</option>
-                  <option>Cash</option>
-                </select>
-              </label>
-              <label>Reference No * <input class="input" name="reference_no" placeholder="HBL-991122" required /></label>
-              <label>Received By <input class="input" name="received_by" value="PUCIT Accounts Office" /></label>
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Post Payment</button>
-              </div>
-            </form>
+          <div class="grid-2 hidden" id="feesAdminForms">
+            <div class="card">
+              <div class="card-header"><h2>Issue New Fee Challan (Voucher)</h2></div>
+              <form id="issueVoucherForm" class="form-grid compact">
+                <label>Student * <select class="input" name="student_id" id="issueStuSelect" required></select></label>
+                <label>Semester * <select class="input" name="semester_id" id="issueSemSelect" required></select></label>
+                <label>Due Date <input class="input" type="date" name="due_date" id="issueDueDateInput" /></label>
+                <label>Custom Voucher No <input class="input" name="voucher_no" placeholder="Auto-generated if blank" /></label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-outline">Generate Fee Challan</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Record Fee Payment</h2></div>
+              <form id="paymentForm" class="form-grid compact">
+                <label>Fee Voucher * <select class="input" name="voucher_id" id="payVoucherSelect" required></select></label>
+                <label>Amount Paid (PKR) * <input class="input" type="number" step="0.01" name="amount_paid" placeholder="50000" required /></label>
+                <label>Payment Date * <input class="input" type="date" name="payment_date" id="payDateInput" required /></label>
+                <label>Method
+                  <select class="input" name="payment_method">
+                    <option>Bank Challan</option>
+                    <option>Online Transfer</option>
+                    <option>Card</option>
+                    <option>Cash</option>
+                  </select>
+                </label>
+                <label>Reference No * <input class="input" name="reference_no" placeholder="HBL-991122" required /></label>
+                <label>Received By <input class="input" name="received_by" value="PUCIT Accounts Office" /></label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Post Payment</button>
+                </div>
+              </form>
+            </div>
           </div>
 
           <div class="card">
-            <div class="card-header"><h2>Student Fee Challans / Vouchers</h2></div>
+            <div class="card-header">
+              <h2 id="vouchersCardTitle">Fee Challans / Vouchers</h2>
+              <span class="badge badge-teal">HBL / NBP 3-Copy Challan Ready</span>
+            </div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -594,6 +770,7 @@
                     <th>Paid (PKR)</th>
                     <th>Due Date</th>
                     <th>Status</th>
+                    <th>Challan</th>
                   </tr>
                 </thead>
                 <tbody id="vouchersBody"></tbody>
@@ -622,13 +799,127 @@
           </div>
         </section>
 
-        <!-- View 9: SQL Query Console -->
+        <!-- View 9: Campus Notices & Circulars -->
+        <section class="view" id="view-notices">
+          <div class="card hidden" id="noticeCreateCard">
+            <div class="card-header"><h2>Publish Campus Circular / Announcement</h2></div>
+            <form id="noticeForm" class="form-grid">
+              <label>Title * <input class="input" name="title" placeholder="Notice headline" required /></label>
+              <label>Category
+                <select class="input" name="category">
+                  <option>Academic</option>
+                  <option>Examination</option>
+                  <option>Fee &amp; Accounts</option>
+                  <option>General</option>
+                  <option>Urgent</option>
+                </select>
+              </label>
+              <label>Target Audience
+                <select class="input" name="target_role">
+                  <option value="All">All Campus (Students, Faculty &amp; Staff)</option>
+                  <option value="Student">Students Only</option>
+                  <option value="Faculty">Faculty Only</option>
+                  <option value="Admin">Administration Only</option>
+                </select>
+              </label>
+              <label>Department Scope
+                <select class="input" name="department_id" id="noticeDeptSelect">
+                  <option value="">All Departments</option>
+                </select>
+              </label>
+              <label style="grid-column:1 / -1;">Circular Body *
+                <textarea class="input" name="body" rows="3" placeholder="Enter official notice details..." required></textarea>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" name="is_pinned" value="1" /> Pin to top of Notice Board
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Publish Circular</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>University Notice Board &amp; Official Circulars</h2>
+              <span class="badge badge-teal" id="noticesCountBadge">0 notices</span>
+            </div>
+            <div class="notices-list" id="noticesBoardList"></div>
+          </div>
+        </section>
+
+        <!-- View 10: User Accounts & Authority Management (SuperAdmin) -->
+        <section class="view" id="view-users">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input type="search" id="userSearch" class="input search-input" placeholder="Search accounts by username, name, email..." />
+              <select id="userRoleFilter" class="input filter-select">
+                <option value="">All Roles</option>
+                <option value="Admin">Admin Authorities</option>
+                <option value="Faculty">Faculty</option>
+                <option value="Student">Students</option>
+              </select>
+            </div>
+            <span class="badge badge-navy" id="usersCountBadge">0 accounts</span>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Portal User Accounts &amp; Authority Control</h2>
+              <span class="badge badge-teal">RBAC Security</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Username / ID</th>
+                    <th>Full Name</th>
+                    <th>Role</th>
+                    <th>Authority Level</th>
+                    <th>Email</th>
+                    <th>Last Login</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 11: My Profile & Security -->
+        <section class="view" id="view-profile">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>My University Profile</h2>
+                <span class="badge badge-teal" id="profileRoleBadge">—</span>
+              </div>
+              <div id="profileDetailsWrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Account Security &amp; Password</h2></div>
+              <form id="changePasswordForm" class="form-grid compact">
+                <label style="grid-column:1/-1;">Current Password * <input type="password" class="input" name="current_password" required /></label>
+                <label style="grid-column:1/-1;">New Password (min 6 chars) * <input type="password" class="input" name="new_password" minlength="6" required /></label>
+                <label style="grid-column:1/-1;">Confirm New Password * <input type="password" class="input" name="confirm_password" minlength="6" required /></label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 12: SQL Query Console (SuperAdmin / Registrar) -->
         <section class="view" id="view-sql">
           <div class="sql-workspace">
             <aside class="card sql-sidebar">
               <div class="card-header">
-                <h2>17 Tables Explorer</h2>
-                <span class="badge badge-teal" id="sqlTableCountBadge">17</span>
+                <h2>20 Tables Explorer</h2>
+                <span class="badge badge-teal" id="sqlTableCountBadge">20</span>
               </div>
               <p class="muted-text">Click a table to view its columns or insert a quick <code>SELECT</code> query.</p>
               <div class="table-list" id="sqlTableList"></div>
@@ -637,7 +928,7 @@
             <div class="sql-main">
               <div class="card">
                 <div class="card-header">
-                  <h2>20 Most Common PUCIT SQL Queries</h2>
+                  <h2>40 PUCIT DBMS Evaluation SQL Queries</h2>
                   <div class="preset-cats" id="presetCats"></div>
                 </div>
                 <div class="preset-grid" id="sampleQueryChips"></div>
@@ -648,7 +939,7 @@
                   <h2>Live SQL Query Editor</h2>
                   <div class="sql-toolbar-right">
                     <span class="muted-text">Run: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
-                    <button class="btn btn-outline btn-sm" id="btnResetDb" title="Restore initial 100-student PUCIT dataset">Reset Demo Data</button>
+                    <button class="btn btn-outline btn-sm" id="btnResetDb" title="Restore initial 20-table PUCIT dataset">Reset Demo Data</button>
                   </div>
                 </div>
 
@@ -671,14 +962,12 @@
                 </div>
                 <div id="sqlFeedback"></div>
                 <div class="table-wrap sql-results-wrap" id="sqlResultsWrap">
-                  <div class="empty-state">Select one of the 20 preset queries above or write your own SQL query to see live results across all 17 tables.</div>
+                  <div class="empty-state">Select one of the 40 preset DBMS evaluation queries above or write your own SQL query to see live results across all 20 tables.</div>
                 </div>
               </div>
 
               <div class="card">
-                <div class="card-header">
-                  <h2>Recent Query History</h2>
-                </div>
+                <div class="card-header"><h2>Recent Query History</h2></div>
                 <div class="history-list" id="sqlHistoryList">
                   <div class="muted-text">Executed queries will appear here for quick re-run.</div>
                 </div>
@@ -687,30 +976,28 @@
           </div>
         </section>
 
-        <!-- View 10: 17-Table Schema & ER Diagram -->
+        <!-- View 13: 20-Table Schema & ER Diagram -->
         <section class="view" id="view-schema">
           <div class="card">
             <div class="card-header">
-              <h2>17-Table Relational Database Architecture (MySQL GUI Ready)</h2>
+              <h2>20-Table Relational Database Architecture (MySQL GUI Ready)</h2>
               <div class="topbar-actions">
                 <a class="btn btn-outline btn-sm" href="database/pucit_ums_structure_only_mysql.sql" download="pucit_ums_tables_structure.sql">
                   &#11015; Download Structure-Only (.sql)
                 </a>
                 <a class="btn btn-primary btn-sm" href="database/schema_mysql.sql" download="pucit_ums_mysql_full.sql">
-                  &#11015; Download Full Schema + 100 Students (.sql)
+                  &#11015; Download Full Schema + Users (.sql)
                 </a>
               </div>
             </div>
             <p class="muted-text">
-              Import either downloaded <code>.sql</code> file directly into <strong>MySQL Workbench</strong>, <strong>phpMyAdmin</strong>, <strong>DBeaver</strong>, or <strong>HeidiSQL</strong> to generate all 17 tables, primary keys, and foreign keys in MySQL.
+              Import either downloaded <code>.sql</code> file directly into <strong>MySQL Workbench</strong>, <strong>phpMyAdmin</strong>, <strong>DBeaver</strong>, or <strong>HeidiSQL</strong> to generate all 20 tables, primary keys, and foreign keys in MySQL.
             </p>
             <div class="er-grid" id="erGrid"></div>
           </div>
 
           <div class="card">
-            <div class="card-header">
-              <h2>Foreign Key Relationships Matrix</h2>
-            </div>
+            <div class="card-header"><h2>Foreign Key Relationships Matrix</h2></div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -730,11 +1017,26 @@
     </div>
   </div>
 
+  <!-- Lightbox Modal -->
   <div class="photo-lightbox hidden" id="photoLightbox" role="dialog" aria-modal="true">
     <div class="photo-lightbox-inner">
       <button type="button" class="btn btn-outline btn-sm lightbox-close" id="btnCloseLightbox">Close</button>
       <img id="lightboxImg" src="" alt="Department Group Photo" />
       <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Universal Modal (Roster / 3-Copy Bank Challan / Transcript) -->
+  <div class="modal-backdrop hidden" id="umsModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="umsModalTitle">Details</h2>
+        <div class="left-btns">
+          <button type="button" class="btn btn-outline btn-sm hidden" id="btnModalPrint">&#128424; Print</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCloseUmsModal">Close</button>
+        </div>
+      </div>
+      <div class="modal-body" id="umsModalBody"></div>
     </div>
   </div>
 
